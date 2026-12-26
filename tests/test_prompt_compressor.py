@@ -77,6 +77,14 @@ def test_acceptance_word_counter_and_savings() -> None:
     assert pytest.approx(res.saved_ratio) == 1.0 - (res.compressed_tokens / res.original_tokens)
 
 
+def test_a_long_word_takes_linear_time() -> None:
+    # Quadratic matching needs minutes here, so the test would not go unnoticed.
+    text = "a" * 400_000 + "@"
+    assert compress(text, target_ratio=1.0).text == text
+    sentence = "Write to ada@example.test now"
+    assert find_protected(sentence) == (sentence,)
+
+
 def test_acceptance_limits_and_validation() -> None:
     exact_max = "a" * 500_000
     res = compress(exact_max, target_ratio=1.0)

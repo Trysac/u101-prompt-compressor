@@ -91,7 +91,8 @@ _BULLET_RE = re.compile(r"^\s*(?:[-*]|\d+\.)\s*")
 # Entity regexes
 _NUMBER_RE = re.compile(r"\b\d[\d.,:/-]*\b")
 _URL_RE = re.compile(r"https?://\S+")
-_EMAIL_RE = re.compile(r"[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+")
+# The lookbehind starts one attempt per word: without it a long word takes quadratic time.
+_EMAIL_RE = re.compile(r"(?<![a-zA-Z0-9_.+-])[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+")
 _QUOTED_RE = re.compile(r'"[^"]*"')
 _SENTENCE_SPLIT_RE = re.compile(r"(?<=[.!?])\s+")
 _WORD_RE = re.compile(r"[a-zA-Z]{4,}")
